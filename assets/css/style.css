@@ -176,14 +176,14 @@ tbody th { font-weight: 700; }
 .fc-count, .q-count { margin: 0; color: var(--muted); font-size: .95rem; }
 .fc-progress { height: 6px; background: #d5dbe0; border-radius: 3px; overflow: hidden; margin-bottom: 1rem; }
 .fc-progress span { display: block; height: 100%; background: var(--w); transition: width .3s; }
-.card { display: grid; width: 100%; min-height: 17rem; border: 0; padding: 0; background: none; cursor: pointer; perspective: 1400px; font: inherit; color: inherit; text-align: left; }
+.card { display: grid; width: 100%; min-height: 18rem; border: 0; padding: 0; background: none; cursor: pointer; perspective: 1400px; font: inherit; color: inherit; text-align: left; }
 .card-face { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 1.5rem 1.75rem; border-radius: 10px; background: var(--card); border: 1px solid var(--line); border-top: 8px solid var(--w); backface-visibility: hidden; transition: transform .45s cubic-bezier(.3,.7,.3,1); box-shadow: 0 2px 0 var(--line); }
 .card-back { transform: rotateY(180deg); background: #fbfcfd; }
 .card.flipped .card-front { transform: rotateY(-180deg); }
 .card.flipped .card-back { transform: rotateY(0); }
 .card-side { font-size: .85rem; color: var(--muted); font-weight: 700; }
-.card-text { flex: 1; display: flex; align-items: center; font-size: 1.3rem; line-height: 1.45; padding: 1rem 0; }
-.card-back .card-text { font-size: 1.12rem; }
+.card-text { flex: 1; display: flex; align-items: center; font-size: 1.45rem; line-height: 1.45; padding: 1rem 0; }
+.card-back .card-text { font-size: 1.25rem; }
 .card-hint { font-size: .85rem; color: var(--muted); }
 .fc-actions { display: flex; gap: .75rem; justify-content: center; margin-top: 1rem; }
 .fc-actions[hidden] { display: none; }
@@ -276,7 +276,8 @@ details summary { cursor: pointer; font-weight: 700; color: #1d5bb8; }
   main { padding-top: 1.25rem; }
   .ports { grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); }
   .np { grid-template-columns: 1fr; } .np a[rel="next"] { grid-column: 1; }
-  .card-text { font-size: 1.15rem; }
+  .card-text { font-size: 1.28rem; }
+  .card-back .card-text { font-size: 1.15rem; }
   .screw { width: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {

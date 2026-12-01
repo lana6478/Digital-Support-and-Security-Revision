@@ -193,8 +193,8 @@
         '<div><button class="btn-small" type="button" id="fcShuffle">Shuffle</button> <button class="btn-small" type="button" id="fcWeak" aria-pressed="' + onlyWeak + '">Only cards I don\'t know</button></div></div>' +
         '<div class="fc-progress" aria-hidden="true"><span style="width:' + Math.round(100 * known / all.length) + '%"></span></div>' +
         '<button type="button" class="card' + (flipped ? " flipped" : "") + '" id="fcCard" aria-live="polite" aria-label="' + (flipped ? "Answer. Press to see the question" : "Question. Press to reveal the answer") + '">' +
-        '<span class="card-face card-front"><span class="card-side">Question' + (deckOverride ? ' · ' + esc(c.t.short || c.t.title) : '') + '</span><span class="card-text">' + md(c.f) + '</span><span class="card-hint">Tap or press Space to reveal</span></span>' +
-        '<span class="card-face card-back"><span class="card-side">Answer</span><span class="card-text">' + md(c.b) + '</span></span></button>' +
+        '<span class="card-face card-front"><span class="card-side">Question' + (deckOverride ? ' · ' + esc(c.t.short || c.t.title) : '') + '</span><span class="card-text"><span>' + md(c.f) + '</span></span><span class="card-hint">Tap or press Space to reveal</span></span>' +
+        '<span class="card-face card-back"><span class="card-side">Answer</span><span class="card-text"><span>' + md(c.b) + '</span></span></span></button>' +
         '<div class="fc-actions"' + (flipped ? '' : ' hidden') + '><button type="button" class="btn btn-no" id="fcNo">Not yet <kbd>1</kbd></button><button type="button" class="btn btn-yes" id="fcYes">Got it <kbd>2</kbd></button></div>' +
         (st === 1 ? '<p class="fc-was">You marked this one as known last time.</p>' : st === 0 ? '<p class="fc-was">You were still learning this one last time.</p>' : '');
       document.getElementById("fcCard").onclick = flip;
