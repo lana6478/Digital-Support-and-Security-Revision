@@ -16,7 +16,7 @@
     document.documentElement.setAttribute("data-theme", t);
   })();
 </script>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261201b">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -38,8 +38,8 @@
       <input id="q" type="search" placeholder="Search, e.g. RAID, GDPR" autocomplete="off">
     </form>
     <button class="theme-btn" type="button" id="themeBtn" aria-pressed="false">
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" style="display:none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
       <span id="themeLabel">Dark mode</span>
     </button>
   </div>
@@ -49,24 +49,24 @@
   <p>An independent, unofficial revision companion for the T Level Technical Qualification in Digital Support and Security (Level 3). Not produced or endorsed by Pearson or IfATE. Always check the <a href="https://qualifications.pearson.com/en/qualifications/t-levels/digital-support-and-security.html">official specification</a> for exact wording.</p>
   <p>Your progress is saved in this browser only. You can <a href="#/progress">move it to another device</a> from My progress.</p>
 </footer>
-<script src="data/sections.js"></script>
-<script src="data/overview.js"></script>
-<script src="data/core-paper-1.js"></script>
-<script src="data/core-paper-2.js"></script>
-<script src="data/esp.js"></script>
-<script src="data/shared-specialism.js"></script>
-<script src="data/digital-infrastructure.js"></script>
-<script src="data/network-cabling.js"></script>
-<script src="data/digital-support.js"></script>
-<script src="data/cyber-security.js"></script>
-<script src="data/extra-cards-core.js"></script>
-<script src="data/extra-cards-specialisms.js"></script>
-<script src="assets/js/vendor/qrcode.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="data/sections.js?v=20261201b"></script>
+<script src="data/overview.js?v=20261201b"></script>
+<script src="data/core-paper-1.js?v=20261201b"></script>
+<script src="data/core-paper-2.js?v=20261201b"></script>
+<script src="data/esp.js?v=20261201b"></script>
+<script src="data/shared-specialism.js?v=20261201b"></script>
+<script src="data/digital-infrastructure.js?v=20261201b"></script>
+<script src="data/network-cabling.js?v=20261201b"></script>
+<script src="data/digital-support.js?v=20261201b"></script>
+<script src="data/cyber-security.js?v=20261201b"></script>
+<script src="data/extra-cards-core.js?v=20261201b"></script>
+<script src="data/extra-cards-specialisms.js?v=20261201b"></script>
+<script src="assets/js/vendor/qrcode.js?v=20261201b"></script>
+<script src="assets/js/app.js?v=20261201b"></script>
 <script>
   (function () {
     var btn = document.getElementById("themeBtn"), label = document.getElementById("themeLabel"), root = document.documentElement;
-    function show() { var d = root.getAttribute("data-theme") === "dark"; btn.setAttribute("aria-pressed", d ? "true" : "false"); label.textContent = d ? "Light mode" : "Dark mode"; }
+    function show() { var d = root.getAttribute("data-theme") === "dark"; btn.setAttribute("aria-pressed", d ? "true" : "false"); label.textContent = d ? "Light mode" : "Dark mode"; btn.querySelector(".i-sun").style.display = d ? "block" : "none"; btn.querySelector(".i-moon").style.display = d ? "none" : "block"; }
     btn.addEventListener("click", function () {
       var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", t);
