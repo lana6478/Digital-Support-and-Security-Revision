@@ -195,29 +195,48 @@
         '<button type="button" class="card' + (flipped ? " flipped" : "") + '" id="fcCard" aria-live="polite" aria-label="' + (flipped ? "Answer. Press to see the question" : "Question. Press to reveal the answer") + '">' +
         '<span class="card-face card-front"><span class="card-side">Question' + (deckOverride ? ' · ' + esc(c.t.short || c.t.title) : '') + '</span><span class="card-text"><span>' + md(c.f) + '</span></span><span class="card-hint">Tap or press Space to reveal</span></span>' +
         '<span class="card-face card-back"><span class="card-side">Answer</span><span class="card-text"><span>' + md(c.b) + '</span></span></span></button>' +
+        '<div class="fc-nav"><button type="button" class="fc-arrow" id="fcPrev" aria-label="Previous card"' + (pos === 0 ? ' disabled' : '') + '><span aria-hidden="true">&larr;</span> Previous</button>' +
         '<div class="fc-actions"' + (flipped ? '' : ' hidden') + '><button type="button" class="btn btn-no" id="fcNo">Not yet <kbd>1</kbd></button><button type="button" class="btn btn-yes" id="fcYes">Got it <kbd>2</kbd></button></div>' +
+        '<button type="button" class="fc-arrow" id="fcNext" aria-label="' + (pos === deck.length - 1 ? 'Finish the deck' : 'Next card') + '">' + (pos === deck.length - 1 ? 'Finish' : 'Next') + ' <span aria-hidden="true">&rarr;</span></button></div>' +
+        '<p class="fc-keys">Use the <kbd>&larr;</kbd> <kbd>&rarr;</kbd> arrow keys to move between cards.</p>' +
         (st === 1 ? '<p class="fc-was">You marked this one as known last time.</p>' : st === 0 ? '<p class="fc-was">You were still learning this one last time.</p>' : '');
       document.getElementById("fcCard").onclick = flip;
       document.getElementById("fcShuffle").onclick = function () { deck = shuffle(deck); pos = 0; flipped = false; draw(); };
       document.getElementById("fcWeak").onclick = function () { onlyWeak = !onlyWeak; deck = onlyWeak ? all.filter(function (x) { return status(x) !== 1; }) : all.slice(); pos = 0; flipped = false; draw(); };
+      document.getElementById("fcPrev").onclick = function () { go(-1); };
+      document.getElementById("fcNext").onclick = function () { go(1); };
       var yes = document.getElementById("fcYes"), no = document.getElementById("fcNo");
       if (yes) { yes.onclick = function () { mark(1); }; no.onclick = function () { mark(0); }; }
     }
     function flip() { flipped = !flipped; draw(); var c = document.getElementById("fcCard"); if (c) c.focus(); }
+    /* Move back or forward without marking the card. Going forward past
+       the last card shows the end-of-deck screen; going back from there
+       returns to the last card. */
+    function go(step) {
+      if (!deck.length) return;
+      var to = Math.min(Math.max(pos + step, 0), deck.length);
+      if (to === pos) return;
+      pos = to; flipped = false; draw();
+      var cc = document.getElementById("fcCard"); if (cc) cc.focus();
+    }
     function mark(v) { var c = deck[pos]; store.cards[c.t.id] = store.cards[c.t.id] || {}; store.cards[c.t.id][c.i] = v; save(); pos++; flipped = false; draw(); var cc = document.getElementById("fcCard"); if (cc) cc.focus(); }
     function finished() {
       var known = all.filter(function (x) { return status(x) === 1; }).length;
       body.innerHTML = '<div class="done"><h2>End of the deck</h2><p>You know ' + known + ' of ' + all.length + ' cards.</p><div class="done-btns">' +
         (known < all.length ? '<button class="btn" type="button" id="fcRetry">Practise the ' + (all.length - known) + ' I don\'t know</button>' : '') +
+        '<button class="btn btn-ghost" type="button" id="fcBack"><span aria-hidden="true">&larr;</span> Back to the last card</button>' +
         '<button class="btn btn-ghost" type="button" id="fcRestart">Go through all cards again</button>' + (t ? '<a class="btn btn-ghost" href="#/t/' + t.id + '/quiz">Take the quiz</a>' : '') + '</div></div>';
       var rt = document.getElementById("fcRetry"); if (rt) rt.onclick = function () { onlyWeak = true; deck = all.filter(function (x) { return status(x) !== 1; }); pos = 0; draw(); };
       document.getElementById("fcRestart").onclick = function () { onlyWeak = false; deck = all.slice(); pos = 0; draw(); };
+      document.getElementById("fcBack").onclick = function () { go(-1); };
     }
     keyHandler = function (e) {
       if (e.target.tagName === "INPUT") return;
       if (e.key === " " && e.target.id !== "fcCard" && document.getElementById("fcCard")) { e.preventDefault(); flip(); }
       else if (flipped && e.key === "1") mark(0);
       else if (flipped && e.key === "2") mark(1);
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      else if (e.key === "ArrowRight" && document.getElementById("fcCard")) { e.preventDefault(); go(1); }
     };
     draw();
   }

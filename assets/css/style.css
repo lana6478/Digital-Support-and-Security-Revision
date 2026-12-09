@@ -187,8 +187,23 @@ tbody th { font-weight: 700; }
 .card-text { flex: 1; display: flex; align-items: center; font-size: 1.45rem; line-height: 1.45; padding: 1rem 0; }
 .card-back .card-text { font-size: 1.25rem; }
 .card-hint { font-size: .85rem; color: var(--muted); }
-.fc-actions { display: flex; gap: .75rem; justify-content: center; margin-top: 1rem; }
-.fc-actions[hidden] { display: none; }
+.fc-nav { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: center; margin-top: 1rem; }
+.fc-nav .fc-actions { grid-column: 2; }
+.fc-nav #fcNext { grid-column: 3; }
+.fc-arrow { font: inherit; font-weight: 700; padding: .6rem 1rem; border-radius: 6px; border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.fc-arrow:hover:not([disabled]) { border-color: var(--w); }
+.fc-arrow[disabled] { opacity: .4; cursor: default; }
+.fc-keys { text-align: center; color: var(--muted); font-size: .85rem; margin: .6rem 0 0; }
+.fc-actions { display: flex; gap: .75rem; justify-content: center; }
+.fc-actions[hidden] { display: flex; visibility: hidden; }
+@media (max-width: 560px) {
+  .fc-nav { grid-template-columns: 1fr 1fr; }
+  .fc-nav .fc-actions { grid-column: 1 / -1; grid-row: 1; }
+  .fc-nav .fc-actions[hidden] { display: none; }
+  .fc-nav #fcPrev { grid-column: 1; grid-row: 2; }
+  .fc-nav #fcNext { grid-column: 2; grid-row: 2; }
+  .fc-keys { display: none; }
+}
 .fc-was { text-align: center; color: var(--muted); font-size: .9rem; margin-top: .75rem; }
 
 /* quiz */
@@ -357,6 +372,7 @@ details summary { cursor: pointer; font-weight: 700; color: var(--link); }
 [data-theme="dark"] .btn-no { background: transparent; color: #f38a80; border-color: #e0574c; }
 [data-theme="dark"] .btn-no:hover { background: #3a1e1c; color: #f8a59d; border-color: #e0574c; }
 [data-theme="dark"] .btn-small { background: var(--card); }
+[data-theme="dark"] .fc-arrow { background: var(--card); color: var(--ink); }
 [data-theme="dark"] .btn-small[aria-pressed="true"] { background: var(--steel-3); border-color: var(--steel-3); }
 [data-theme="dark"] .key-r { background: #4a1f1b; color: #ffb4ab; }
 [data-theme="dark"] .key-a { background: #473a10; color: #ffd978; }
